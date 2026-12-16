@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>시아의 하루 · 1인 AI 오피스</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #f7eaf7;
+      --bg-mid: #f3edf9;
+      --bg-bottom: #f7f4fb;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --border: rgba(216, 198, 232, 0.55);
+      --text: #2a2235;
+      --muted: #7b6f8d;
+      --pink: #e56ba9;
+      --pink-soft: #fdebf4;
+      --purple: #6b3fa0;
+      --purple-deep: #48276e;
+      --purple-soft: #f1e9fb;
+      --mint: #16a37a;
+      --mint-soft: #e6f9f2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --shadow: 0 10px 30px rgba(105, 65, 145, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 42%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(135deg, rgba(255, 238, 248, 0.95) 0%, rgba(247, 239, 255, 0.96) 55%, rgba(255, 244, 240, 0.95) 100%);
+      border: 1px solid rgba(235, 206, 235, 0.75);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffd1e8, #e6d2ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(229, 107, 169, 0.22);
+      flex-shrink: 0;
+    }
+    .hero-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #8b7b9e;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hero-pill-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(22, 163, 122, 0.18);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn-pill:hover { background: var(--purple-soft); }
+    .btn-pill.pink {
+      background: var(--pink-soft);
+      border-color: rgba(229, 107, 169, 0.35);
+      color: #b43978;
+    }
+    .btn-pill.pink:hover { background: #fbd9eb; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-box {
+      background: #faf7fd;
+      border: 1px solid rgba(225, 212, 240, 0.7);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Agent Pills */
+    .agent-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .agent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease;
+    }
+    .agent-pill:active { transform: scale(0.97); }
+    .agent-pill.pickle {
+      background: var(--mint-soft);
+      color: #0e6f53;
+      border-color: rgba(22, 163, 122, 0.25);
+    }
+    .agent-pill.muse {
+      background: var(--pink-soft);
+      color: #9f2d6a;
+      border-color: rgba(229, 107, 169, 0.28);
+    }
+    .agent-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--text);
+      border-color: rgba(168, 120, 214, 0.55);
+      box-shadow: 0 3px 10px rgba(107, 63, 160, 0.1);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Chat Room */
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(225, 212, 240, 0.65);
+      margin-bottom: 14px;
+    }
+    .chat-hash {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #c79cf4, #9f6ce8);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .chat-room-title { font-size: 15px; font-weight: 800; }
+    .chat-room-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+    .chat-date-divider {
+      text-align: center;
+      font-size: 11px;
+      color: #9b8fb0;
+      margin: 8px 0 14px;
+      font-weight: 600;
+    }
+
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .msg-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .msg-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .msg-avatar.pickle { background: #e3f7ef; color: #12805e; }
+    .msg-avatar.muse { background: #fde7f3; color: #b9387d; }
+    .msg-avatar.owner { background: #ede5fb; color: #5b2e91; }
+
+    .msg-body { flex: 1; min-width: 0; }
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .msg-sender { font-size: 12px; font-weight: 700; color: #524468; }
+    .msg-time { font-size: 11px; color: #9c90b0; }
+    .msg-bubble {
+      background: #f8f5fc;
+      border: 1px solid rgba(225, 212, 240, 0.7);
+      border-radius: 4px 16px 16px 16px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .msg-item.owner .msg-bubble {
+      background: #fff5fa;
+      border-color: rgba(229, 107, 169, 0.28);
+    }
+
+    /* Composer */
+    .composer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(225, 212, 240, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sender-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sender-chip.active {
+      background: var(--purple-deep);
+      color: #fff;
+      border-color: var(--purple-deep);
+    }
+    .quick-chip {
+      border: 1px solid rgba(225, 212, 240, 0.85);
+      background: #faf7fd;
+      color: #62537a;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quick-chip:hover { background: var(--purple-soft); }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .chat-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      color: var(--text);
+    }
+    .chat-input:focus { border-color: var(--pink); }
+    .send-btn {
+      border: none;
+      background: linear-gradient(135deg, #ea6fb0, #d45198);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(212, 81, 152, 0.28);
+    }
+    .send-btn:active { transform: scale(0.97); }
+
+    /* Floor Plan */
+    .floor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .floor-grid { grid-template-columns: 1fr; }
+    }
+    .desk-card {
+      background: #fbf9fe;
+      border: 1.5px dashed rgba(188, 162, 218, 0.7);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .desk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .desk-name { font-size: 14px; font-weight: 800; }
+    .desk-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #0e6f53;
+    }
+    .desk-badge.pink { background: var(--pink-soft); color: #9f2d6a; }
+    .desk-badge.purple { background: var(--purple-soft); color: var(--purple); }
+    .desk-task { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    /* Tasks & Channels */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #faf7fd;
+      border: 1px solid rgba(225, 212, 240, 0.75);
+      border-radius: 14px;
+      padding: 11px 13px;
+      cursor: pointer;
+    }
+    .task-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #c3aedc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .task-item.done .task-check {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #fff;
+    }
+    .task-item.done .task-title {
+      text-decoration: line-through;
+      color: #9e93b0;
+    }
+    .task-title { font-size: 13.5px; font-weight: 600; flex: 1; }
+    .task-owner {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      background: #f5effb;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .progress-bar {
+      height: 9px;
+      background: #e5d8f4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 94%;
+      background: linear-gradient(90deg, #e56ba9, #9f6ce8);
+      border-radius: 999px;
+    }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 540px) {
+      .channel-grid { grid-template-columns: 1fr; }
+    }
+    .channel-card {
+      background: #faf7fd;
+      border: 1px solid rgba(225, 212, 240, 0.75);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .channel-name { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .channel-role { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 24, 48, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 500px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(34, 24, 48, 0.25);
+    }
+    .modal-title { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+    .modal-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+    .prompt-box {
+      background: #f7f3fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-top">
+        <div class="logo-badge">🌸</div>
+        <div>
+          <div class="hero-sub">SIA'S DAY STUDIO</div>
+          <h1 class="hero-title">시아의 하루</h1>
+        </div>
+      </div>
+      <p class="hero-desc">서유림 대표의 1인 AI 오피스 · 피클 동동 · 뮤즈 동이가 실시간으로 함께 일하고 있어요</p>
+      <div class="hero-pill-row">
+        <div class="status-pill">
+          <span class="dot-live"></span>
+          <span>근무 중 3명 · 대표 유림님 + 동동 · 동이 🐾</span>
+        </div>
+        <div class="status-pill" id="syncBadge">🔥 Firebase 실시간 연결 중...</div>
+      </div>
+    </section>
+
+    <!-- AI Status Card -->
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title">AI 비서 2명이 사무실에 있어요</h2>
+        <div class="btn-row">
+          <button class="btn-pill" id="openSyncModalBtn">🔗 AI 연동</button>
+          <button class="btn-pill pink" id="openNewTaskBtn">+ 새 업무</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiWorking">2/2</div>
+          <div class="kpi-label">일하는 중</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiTasks">0</div>
+          <div class="kpi-label">오늘 맡긴 일</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiMyTurn">0</div>
+          <div class="kpi-label">내 차례</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiMemos">0</div>
+          <div class="kpi-label">협업 메모</div>
+        </div>
+      </div>
+
+      <div class="agent-row" id="agentRow"></div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn" data-tab="floor">전체 평면도</button>
+      <button class="tab-btn active" data-tab="chat">사내 채팅방</button>
+      <button class="tab-btn" data-tab="ceo">대표실</button>
+      <button class="tab-btn" data-tab="content">콘텐츠팀</button>
+    </nav>
+
+    <!-- Tab: Chat -->
+    <section class="card tab-panel active" id="tab-chat">
+      <div class="chat-header">
+        <div class="chat-hash">#</div>
+        <div>
+          <div class="chat-room-title">시아의-하루-채팅방</div>
+          <div class="chat-room-sub">대표 유림님 · 피클 동동 · 뮤즈 동이 실시간 협업</div>
+        </div>
+      </div>
+
+      <div class="chat-date-divider" id="todayLabel">오늘 · 실시간 동기화</div>
+      <div class="chat-list" id="chatList"></div>
+
+      <div class="composer">
+        <div class="chip-row" id="senderChips">
+          <button class="sender-chip active" data-sender="대표 (나)" data-role="owner">대표(나)</button>
+          <button class="sender-chip" data-sender="동동 (피클)" data-role="pickle">동동(피클)</button>
+          <button class="sender-chip" data-sender="동이 (뮤즈)" data-role="muse">동이(뮤즈)</button>
+        </div>
+        <div class="chip-row">
+          <button class="quick-chip" data-text="오늘 한 일 완료!">오늘 한 일 완료!</button>
+          <button class="quick-chip" data-text="인수인계 확인했어요">인수인계 확인</button>
+          <button class="quick-chip" data-text="다들 수고했어요 🌸">수고했어요 🌸</button>
+        </div>
+        <form class="input-row" id="chatForm">
+          <input class="chat-input" id="chatInput" type="text" placeholder="선택한 이름으로 실시간 협업 메모를 남기세요" autocomplete="off" />
+          <button class="send-btn" type="submit">올리기</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Tab: Floor Plan -->
+    <section class="card tab-panel" id="tab-floor">
+      <div class="section-head">
+        <h2 class="section-title">🏢 시아의 하루 평면도</h2>
+      </div>
+      <div class="floor-grid">
+        <div class="desk-card">
+          <div class="desk-head">
+            <span class="desk-name">👑 대표실 · 유림님</span>
+            <span class="desk-badge purple">총괄</span>
+          </div>
+          <div class="desk-task">콘텐츠 방향 결정 · 초안 최종 확인 · 반려견 아루 케어 🐾</div>
+        </div>
+        <div class="desk-card">
+          <div class="desk-head">
+            <span class="desk-name">🐶 아루 라운지</span>
+            <span class="desk-badge">힐링존</span>
+          </div>
+          <div class="desk-task">발바닥 산책 대기 중 · 오늘도 대표님 곁을 지키는 마스코트</div>
+        </div>
+        <div class="desk-card">
+          <div class="desk-head">
+            <span class="desk-name">🥒 피클 책상 · 동동</span>
+            <span class="desk-badge" id="floorPickleBadge">일하는 중</span>
+          </div>
+          <div class="desk-task" id="floorPickleTask">@_sia.note 스레드 소통 · 일상글 초안 · 블로그 글/이미지 제작</div>
+        </div>
+        <div class="desk-card">
+          <div class="desk-head">
+            <span class="desk-name">✨ 뮤즈 책상 · 동이</span>
+            <span class="desk-badge pink" id="floorMuseBadge">일하는 중</span>
+          </div>
+          <div class="desk-task" id="floorMuseTask">@oneuldo.pick · 인스타그램 · 네이버 블로그 발행 전담</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: CEO Room -->
+    <section class="card tab-panel" id="tab-ceo">
+      <div class="section-head">
+        <h2 class="section-title">📋 오늘의 업무 보드</h2>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span>@_sia.note 팔로워 100명 목표 (인사이트 개방!)</span>
+          <span>94 / 100명</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </section>
+
+    <!-- Tab: Content Team -->
+    <section class="card tab-panel" id="tab-content">
+      <div class="section-head">
+        <h2 class="section-title">📱 채널별 담당 현황</h2>
+      </div>
+      <div class="channel-grid">
+        <div class="channel-card">
+          <div class="channel-name">🧵 스레드 @_sia.note</div>
+          <div class="channel-role">담당: <b>동동 (피클)</b><br/>12:30 점심 소통 · 19:30 일상글 초안</div>
+        </div>
+        <div class="channel-card">
+          <div class="channel-name">🧵 스레드 @oneuldo.pick</div>
+          <div class="channel-role">담당: <b>동이 (뮤즈)</b><br/>일상글 · 쿠팡파트너스 글 운영</div>
+        </div>
+        <div class="channel-card">
+          <div class="channel-name">📸 인스타그램 @oneuldo.pick</div>
+          <div class="channel-role">담당: <b>동이 (뮤즈)</b><br/>릴스 · 카드뉴스 업로드</div>
+        </div>
+        <div class="channel-card">
+          <div class="channel-name">✈️ 네이버 블로그 jgmsyr0623</div>
+          <div class="channel-role">초안/이미지: <b>동동</b> · 발행/소통: <b>동이</b><br/>하루 40건 안정화 운영 중</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: Muse Sync Guide -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal-box">
+      <div class="modal-title">🔗 동이(뮤즈) 실시간 연동하기</div>
+      <p class="modal-desc">아래 안내를 그대로 복사해서 <b>뮤즈(동이)</b> 채팅창에 붙여넣으면, 동이가 작업할 때마다 이 채팅방에 실시간으로 보고를 남겨요!</p>
+      <div class="prompt-box" id="musePromptText">동아, 우리 1인 AI 오피스 "시아의 하루"가 열렸어! 앞으로 작업 끝낼 때마다 아래 Firebase Realtime Database REST API로 실시간 보고 남겨줘.
+
+1) 사내 채팅방에 보고 올리기 (POST):
+URL: https://sias-day-office-default-rtdb.firebaseio.com/messages.json
+JSON 본문:
+{"sender":"동이 (뮤즈)","role":"muse","text":"여기에 오늘 한 일 보고","time":"오후 4:10","ts":현재타임스탬프}
+
+2) 내 상태 업데이트하기 (PATCH):
+URL: https://sias-day-office-default-rtdb.firebaseio.com/agents/muse.json
+JSON 본문:
+{"status":"완료","task":"방금 마친 작업 요약","updatedAt":"오후 4:10"}
+
+지금 테스트로 사내 채팅방에 인사 한 줄만 올려줘!</div>
+      <div class="modal-actions">
+        <button class="btn-pill" id="closeSyncModalBtn">닫기</button>
+        <button class="btn-pill pink" id="copyMusePromptBtn">📋 프롬프트 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: New Task -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal-box">
+      <div class="modal-title">➕ 새 업무 추가</div>
+      <p class="modal-desc">대표실 업무 보드에 새 할 일을 추가하면 피클과 뮤즈 화면에도 바로 반영돼요.</p>
+      <input class="chat-input" id="newTaskTitle" type="text" placeholder="예: 대만 경비 정리 글 초안 부탁해" style="width:100%; margin-bottom:10px;" />
+      <div class="chip-row" id="newTaskOwnerChips" style="margin-bottom:14px;">
+        <button type="button" class="sender-chip active" data-owner="동동 (피클)" data-myturn="false">동동 (피클)</button>
+        <button type="button" class="sender-chip" data-owner="동이 (뮤즈)" data-myturn="false">동이 (뮤즈)</button>
+        <button type="button" class="sender-chip" data-owner="대표 유림님" data-myturn="true">내 차례 (유림)</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-pill" id="closeTaskModalBtn">취소</button>
+        <button class="btn-pill pink" id="saveTaskBtn">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, onValue, push, update } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAZ7zY-3_WMcG60DA7MM5B_wkgWTqKWQTg",
+      authDomain: "sias-day-office.firebaseapp.com",
+      databaseURL: "https://sias-day-office-default-rtdb.firebaseio.com",
+      projectId: "sias-day-office",
+      storageBucket: "sias-day-office.firebasestorage.app",
+      messagingSenderId: "761292207876",
+      appId: "1:761292207876:web:74c323f88353a2655bc251"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    let selectedSender = "대표 (나)";
+    let selectedRole = "owner";
+    let newTaskOwner = "동동 (피클)";
+    let newTaskMyTurn = false;
+
+    const nowTimeLabel = () => {
+      const d = new Date();
+      return d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit', hour12: true });
+    };
+
+    const escapeHtml = (str) => String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    // Sync Badge
+    onValue(ref(db, '.info/connected'), (snap) => {
+      const badge = document.getElementById('syncBadge');
+      if (snap.val() === true) {
+        badge.textContent = '🟢 Firebase 실시간 연동됨';
+      } else {
+        badge.textContent = '🟡 연결 확인 중...';
+      }
+    });
+
+    // Agents
+    onValue(ref(db, 'agents'), (snap) => {
+      const data = snap.val() || {};
+      const agentRow = document.getElementById('agentRow');
+      agentRow.innerHTML = '';
+      let working = 0;
+      const entries = [
+        { key: 'pickle', fallbackName: '동동 (피클)', cls: 'pickle' },
+        { key: 'muse', fallbackName: '동이 (뮤즈)', cls: 'muse' }
+      ];
+      entries.forEach(({ key, fallbackName, cls }) => {
+        const a = data[key] || { name: fallbackName, status: '일하는 중', task: '' };
+        if (a.status === '일하는 중') working++;
+        const pill = document.createElement('button');
+        pill.className = `agent-pill ${cls}`;
+        pill.innerHTML = `<span class="agent-dot"></span><span>${escapeHtml(a.name)} · ${escapeHtml(a.status)}</span>`;
+        pill.title = '눌러서 상태 전환 (일하는 중 ↔ 완료)';
+        pill.onclick = () => {
+          const next = a.status === '일하는 중' ? '완료' : '일하는 중';
+          update(ref(db, `agents/${key}`), { status: next, updatedAt: nowTimeLabel() });
+        };
+        agentRow.appendChild(pill);
+
+        if (key === 'pickle') {
+          document.getElementById('floorPickleBadge').textContent = a.status;
+          if (a.task) document.getElementById('floorPickleTask').textContent = a.task;
+        }
+        if (key === 'muse') {
+          document.getElementById('floorMuseBadge').textContent = a.status;
+          if (a.task) document.getElementById('floorMuseTask').textContent = a.task;
+        }
+      });
+      document.getElementById('kpiWorking').textContent = `${working}/2`;
+    });
+
+    // Tasks
+    onValue(ref(db, 'tasks'), (snap) => {
+      const data = snap.val() || {};
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+      const keys = Object.keys(data);
+      let myTurnCount = 0;
+      keys.forEach((k) => {
+        const t = data[k];
+        if (!t.done && t.myTurn) myTurnCount++;
+        const item = document.createElement('div');
+        item.className = `task-item ${t.done ? 'done' : ''}`;
+        item.innerHTML = `
+          <div class="task-check">${t.done ? '✓' : ''}</div>
+          <div class="task-title">${escapeHtml(t.title)}</div>
+          <span class="task-owner">${escapeHtml(t.owner || '공통')}</span>
+        `;
+        item.onclick = () => update(ref(db, `tasks/${k}`), { done: !t.done });
+        list.appendChild(item);
+      });
+      document.getElementById('kpiTasks').textContent = keys.length;
+      document.getElementById('kpiMyTurn').textContent = myTurnCount;
+    });
+
+    // Messages
+    onValue(ref(db, 'messages'), (snap) => {
+      const data = snap.val() || {};
+      const list = document.getElementById('chatList');
+      const items = Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      document.getElementById('kpiMemos').textContent = items.length;
+      list.innerHTML = items.map((m) => {
+        const role = m.role || 'pickle';
+        const avatarChar = role === 'muse' ? '동이' : role === 'owner' ? '유림' : '동동';
+        return `
+          <div class="msg-item ${role}">
+            <div class="msg-avatar ${role}">${avatarChar.slice(0, 1)}</div>
+            <div class="msg-body">
+              <div class="msg-meta">
+                <span class="msg-sender">${escapeHtml(m.sender || '동동 (피클)')}</span>
+                <span class="msg-time">${escapeHtml(m.time || '')}</span>
+              </div>
+              <div class="msg-bubble">${escapeHtml(m.text)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      list.scrollTop = list.scrollHeight;
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      };
+    });
+
+    // Sender chips
+    document.querySelectorAll('#senderChips .sender-chip').forEach((chip) => {
+      chip.onclick = () => {
+        document.querySelectorAll('#senderChips .sender-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        selectedSender = chip.dataset.sender;
+        selectedRole = chip.dataset.role;
+      };
+    });
+
+    // Quick chips
+    document.querySelectorAll('.quick-chip').forEach((chip) => {
+      chip.onclick = () => {
+        const input = document.getElementById('chatInput');
+        input.value = chip.dataset.text;
+        input.focus();
+      };
+    });
+
+    // Send message
+    document.getElementById('chatForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      await push(ref(db, 'messages'), {
+        sender: selectedSender,
+        role: selectedRole,
+        text,
+        time: nowTimeLabel(),
+        ts: Date.now()
+      });
+    };
+
+    // Modals
+    const syncModal = document.getElementById('syncModal');
+    document.getElementById('openSyncModalBtn').onclick = () => syncModal.classList.add('open');
+    document.getElementById('closeSyncModalBtn').onclick = () => syncModal.classList.remove('open');
+    document.getElementById('copyMusePromptBtn').onclick = async () => {
+      const txt = document.getElementById('musePromptText').textContent;
+      await navigator.clipboard.writeText(txt);
+      const btn = document.getElementById('copyMusePromptBtn');
+      btn.textContent = '✓ 복사됐어요!';
+      setTimeout(() => btn.textContent = '📋 프롬프트 복사', 1800);
+    };
+
+    const taskModal = document.getElementById('taskModal');
+    document.getElementById('openNewTaskBtn').onclick = () => taskModal.classList.add('open');
+    document.getElementById('closeTaskModalBtn').onclick = () => taskModal.classList.remove('open');
+    document.querySelectorAll('#newTaskOwnerChips .sender-chip').forEach((chip) => {
+      chip.onclick = () => {
+        document.querySelectorAll('#newTaskOwnerChips .sender-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        newTaskOwner = chip.dataset.owner;
+        newTaskMyTurn = chip.dataset.myturn === 'true';
+      };
+    });
+    document.getElementById('saveTaskBtn').onclick = async () => {
+      const input = document.getElementById('newTaskTitle');
+      const title = input.value.trim();
+      if (!title) return;
+      await push(ref(db, 'tasks'), {
+        title,
+        owner: newTaskOwner,
+        done: false,
+        myTurn: newTaskMyTurn
+      });
+      input.value = '';
+      taskModal.classList.remove('open');
+    };
+  </script>
+</body>
+</html>
