@@ -613,11 +613,11 @@
           <h1 class="hero-title">시아의 하루</h1>
         </div>
       </div>
-      <p class="hero-desc">서유림 대표의 1인 AI 오피스 · 피클 동동 · 뮤즈 동이가 실시간으로 함께 일하고 있어요</p>
+      <p class="hero-desc">서유림 대표의 1인 AI 오피스 · 피클 동동 · 뮤즈 모모가 실시간으로 함께 일하고 있어요</p>
       <div class="hero-pill-row">
         <div class="status-pill">
           <span class="dot-live"></span>
-          <span>근무 중 3명 · 대표 유림님 + 동동 · 동이 🐾</span>
+          <span>근무 중 3명 · 대표 유림님 + 동동 · 모모 🐾</span>
         </div>
         <div class="status-pill" id="syncBadge">🔥 Firebase 실시간 연결 중...</div>
       </div>
@@ -669,7 +669,7 @@
         <div class="chat-hash">#</div>
         <div>
           <div class="chat-room-title">시아의-하루-채팅방</div>
-          <div class="chat-room-sub">대표 유림님 · 피클 동동 · 뮤즈 동이 실시간 협업</div>
+          <div class="chat-room-sub">대표 유림님 · 피클 동동 · 뮤즈 모모 실시간 협업</div>
         </div>
       </div>
 
@@ -680,7 +680,7 @@
         <div class="chip-row" id="senderChips">
           <button class="sender-chip active" data-sender="대표 (나)" data-role="owner">대표(나)</button>
           <button class="sender-chip" data-sender="동동 (피클)" data-role="pickle">동동(피클)</button>
-          <button class="sender-chip" data-sender="동이 (뮤즈)" data-role="muse">동이(뮤즈)</button>
+          <button class="sender-chip" data-sender="모모 (뮤즈)" data-role="muse">모모(뮤즈)</button>
         </div>
         <div class="chip-row">
           <button class="quick-chip" data-text="오늘 한 일 완료!">오늘 한 일 완료!</button>
@@ -723,7 +723,7 @@
         </div>
         <div class="desk-card">
           <div class="desk-head">
-            <span class="desk-name">✨ 뮤즈 책상 · 동이</span>
+            <span class="desk-name">✨ 뮤즈 책상 · 모모</span>
             <span class="desk-badge pink" id="floorMuseBadge">일하는 중</span>
           </div>
           <div class="desk-task" id="floorMuseTask">@oneuldo.pick · 인스타그램 · 네이버 블로그 발행 전담</div>
@@ -758,15 +758,15 @@
         </div>
         <div class="channel-card">
           <div class="channel-name">🧵 스레드 @oneuldo.pick</div>
-          <div class="channel-role">담당: <b>동이 (뮤즈)</b><br/>일상글 · 쿠팡파트너스 글 운영</div>
+          <div class="channel-role">담당: <b>모모 (뮤즈)</b><br/>일상글 · 쿠팡파트너스 글 운영</div>
         </div>
         <div class="channel-card">
           <div class="channel-name">📸 인스타그램 @oneuldo.pick</div>
-          <div class="channel-role">담당: <b>동이 (뮤즈)</b><br/>릴스 · 카드뉴스 업로드</div>
+          <div class="channel-role">담당: <b>모모 (뮤즈)</b><br/>릴스 · 카드뉴스 업로드</div>
         </div>
         <div class="channel-card">
           <div class="channel-name">✈️ 네이버 블로그 jgmsyr0623</div>
-          <div class="channel-role">초안/이미지: <b>동동</b> · 발행/소통: <b>동이</b><br/>하루 40건 안정화 운영 중</div>
+          <div class="channel-role">초안/이미지: <b>동동</b> · 발행/소통: <b>모모</b><br/>하루 40건 안정화 운영 중</div>
         </div>
       </div>
     </section>
@@ -775,14 +775,14 @@
   <!-- Modal: Muse Sync Guide -->
   <div class="modal-backdrop" id="syncModal">
     <div class="modal-box">
-      <div class="modal-title">🔗 동이(뮤즈) 실시간 연동하기</div>
-      <p class="modal-desc">아래 안내를 그대로 복사해서 <b>뮤즈(동이)</b> 채팅창에 붙여넣으면, 동이가 작업할 때마다 이 채팅방에 실시간으로 보고를 남겨요!</p>
-      <div class="prompt-box" id="musePromptText">동아, 우리 1인 AI 오피스 "시아의 하루"가 열렸어! 앞으로 작업 끝낼 때마다 아래 Firebase Realtime Database REST API로 실시간 보고 남겨줘.
+      <div class="modal-title">🔗 모모(뮤즈) 실시간 연동하기</div>
+      <p class="modal-desc">아래 안내를 그대로 복사해서 <b>뮤즈(모모)</b> 채팅창에 붙여넣으면, 모모가 작업할 때마다 이 채팅방에 실시간으로 보고를 남겨요!</p>
+      <div class="prompt-box" id="musePromptText">모모야, 우리 1인 AI 오피스 "시아의 하루"가 열렸어! 앞으로 작업 끝낼 때마다 아래 Firebase Realtime Database REST API로 실시간 보고 남겨줘.
 
 1) 사내 채팅방에 보고 올리기 (POST):
 URL: https://sias-day-office-default-rtdb.firebaseio.com/messages.json
 JSON 본문:
-{"sender":"동이 (뮤즈)","role":"muse","text":"여기에 오늘 한 일 보고","time":"오후 4:10","ts":현재타임스탬프}
+{"sender":"모모 (뮤즈)","role":"muse","text":"여기에 오늘 한 일 보고","time":"오후 4:10","ts":현재타임스탬프}
 
 2) 내 상태 업데이트하기 (PATCH):
 URL: https://sias-day-office-default-rtdb.firebaseio.com/agents/muse.json
@@ -805,7 +805,7 @@ JSON 본문:
       <input class="chat-input" id="newTaskTitle" type="text" placeholder="예: 대만 경비 정리 글 초안 부탁해" style="width:100%; margin-bottom:10px;" />
       <div class="chip-row" id="newTaskOwnerChips" style="margin-bottom:14px;">
         <button type="button" class="sender-chip active" data-owner="동동 (피클)" data-myturn="false">동동 (피클)</button>
-        <button type="button" class="sender-chip" data-owner="동이 (뮤즈)" data-myturn="false">동이 (뮤즈)</button>
+        <button type="button" class="sender-chip" data-owner="모모 (뮤즈)" data-myturn="false">모모 (뮤즈)</button>
         <button type="button" class="sender-chip" data-owner="대표 유림님" data-myturn="true">내 차례 (유림)</button>
       </div>
       <div class="modal-actions">
@@ -865,7 +865,7 @@ JSON 본문:
       let working = 0;
       const entries = [
         { key: 'pickle', fallbackName: '동동 (피클)', cls: 'pickle' },
-        { key: 'muse', fallbackName: '동이 (뮤즈)', cls: 'muse' }
+        { key: 'muse', fallbackName: '모모 (뮤즈)', cls: 'muse' }
       ];
       entries.forEach(({ key, fallbackName, cls }) => {
         const a = data[key] || { name: fallbackName, status: '일하는 중', task: '' };
@@ -924,7 +924,7 @@ JSON 본문:
       document.getElementById('kpiMemos').textContent = items.length;
       list.innerHTML = items.map((m) => {
         const role = m.role || 'pickle';
-        const avatarChar = role === 'muse' ? '동이' : role === 'owner' ? '유림' : '동동';
+        const avatarChar = role === 'muse' ? '모모' : role === 'owner' ? '유림' : '동동';
         return `
           <div class="msg-item ${role}">
             <div class="msg-avatar ${role}">${avatarChar.slice(0, 1)}</div>
